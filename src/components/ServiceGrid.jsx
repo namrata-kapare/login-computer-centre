@@ -57,6 +57,7 @@ export default function ServiceGrid({ onSelectService }) {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed) && parsed.length > 0) {
             const merged = mergeServicesWithOriginals(parsed);
+            localStorage.setItem('preview_services', JSON.stringify(merged));
             setServices(merged.filter(s => s.isActive !== false));
           }
         }

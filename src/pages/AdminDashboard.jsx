@@ -8,7 +8,7 @@ import { businessConfig } from '../config/business';
 import { servicesData, serviceCategories } from '../data/services';
 import logoImg from '../assets/login logo1.jpeg';
 import * as Icons from 'lucide-react';
-import { getServiceCustomIcon } from '../utils/serviceIcons';
+import { getServiceCustomIcon, isDirectImageUrl } from '../utils/serviceIcons';
 import ServiceDetails from '../components/ServiceDetails';
 
 import { 
@@ -364,7 +364,9 @@ export default function AdminDashboard() {
   const openEditModal = (service) => {
     setModalError('');
     setEditingService(service);
-    const existingCustomIcon = service.customIcon || (typeof service.icon === 'string' && service.icon.startsWith('data:') ? service.icon : getServiceCustomIcon(service));
+    const uploadedCustomIcon = isDirectImageUrl(service.customIcon)
+      ? service.customIcon
+      : (isDirectImageUrl(service.icon) ? service.icon : null);
     setServiceFormData({
       marathiName: service.marathiName || '',
       englishName: service.englishName || '',
@@ -374,8 +376,8 @@ export default function AdminDashboard() {
       documentsText: Array.isArray(service.documents) ? service.documents.join('\n') : '',
       keywordsText: Array.isArray(service.keywords) ? service.keywords.join(', ') : '',
       isActive: service.isActive !== false,
-      icon: service.icon || 'FileText',
-      customIcon: service.customIcon || (typeof service.icon === 'string' && service.icon.startsWith('data:') ? service.icon : existingCustomIcon),
+      icon: (typeof service.icon === 'string' && !service.icon.startsWith('/')) ? (service.icon || 'FileText') : 'FileText',
+      customIcon: uploadedCustomIcon,
       note: service.note || service.customNote || service.docNote || ''
     });
   };
@@ -483,6 +485,11 @@ const DEFAULT_SERVICE_NOTICE = "कागदपत्रांची आवश�
       ? serviceFormData.note.trim() 
       : existingNotice;
 
+    const safeCustomIcon = isDirectImageUrl(serviceFormData.customIcon) ? serviceFormData.customIcon : null;
+    const safeIcon = (typeof serviceFormData.icon === 'string' && !serviceFormData.icon.startsWith('/'))
+      ? (serviceFormData.icon || 'FileText')
+      : (safeCustomIcon || 'FileText');
+
     const updatedService = {
       ...editingService,
       marathiName: serviceFormData.marathiName.trim(),
@@ -493,8 +500,8 @@ const DEFAULT_SERVICE_NOTICE = "कागदपत्रांची आवश�
       documents: docsArray,
       keywords: keywordsArray,
       isActive: serviceFormData.isActive,
-      icon: serviceFormData.icon || 'FileText',
-      customIcon: serviceFormData.customIcon || null,
+      icon: safeIcon,
+      customIcon: safeCustomIcon,
       note: savedNote,
       docNote: savedNote,
       availabilityMessage: savedNote
@@ -834,7 +841,7 @@ const DEFAULT_SERVICE_NOTICE = "कागदपत्रांची आवश�
             {/* Services List Table / Cards */}
             <div className="admin-services-grid">
               {filteredServices.map(service => {
-                const customIconSrc = service.customIcon || (typeof service.icon === 'string' && (service.icon.startsWith('data:') || service.icon.startsWith('http') || service.icon.startsWith('/')) ? service.icon : getServiceCustomIcon(service));
+                const customIconSrc = getServiceCustomIcon(service);
                 const LucideIcon = !customIconSrc && service.icon && Icons[service.icon] ? Icons[service.icon] : null;
                 const hasIcon = Boolean(customIconSrc || LucideIcon);
 
@@ -1090,11 +1097,11 @@ const DEFAULT_SERVICE_NOTICE = "कागदपत्रांची आवश�
                   <span>Logo / Icon (लोगो किंवा आयकॉन इमेज निवडा)</span>
                 </label>
                 
-                {serviceFormData.customIcon ? (
+                {(serviceFormData.customIcon || (editingService ? getServiceCustomIcon({ ...editingService, icon: serviceFormData.icon }) : null)) ? (
                   <div className="admin-icon-preview-box">
                     <div className="admin-icon-preview-img-wrap">
                       <img 
-                        src={serviceFormData.customIcon} 
+                        src={serviceFormData.customIcon || (editingService ? getServiceCustomIcon({ ...editingService, icon: serviceFormData.icon }) : '')} 
                         alt="Selected Icon Preview" 
                         className="admin-icon-preview-img"
                       />
@@ -1281,11 +1288,11 @@ const DEFAULT_SERVICE_NOTICE = "कागदपत्रांची आवश�
                   <span>Logo / Icon (लोगो किंवा आयकॉन इमेज निवडा)</span>
                 </label>
                 
-                {serviceFormData.customIcon ? (
+                {(serviceFormData.customIcon || (editingService ? getServiceCustomIcon({ ...editingService, icon: serviceFormData.icon }) : null)) ? (
                   <div className="admin-icon-preview-box">
                     <div className="admin-icon-preview-img-wrap">
                       <img 
-                        src={serviceFormData.customIcon} 
+                        src={serviceFormData.customIcon || (editingService ? getServiceCustomIcon({ ...editingService, icon: serviceFormData.icon }) : '')} 
                         alt="Selected Icon Preview" 
                         className="admin-icon-preview-img"
                       />

@@ -4153,21 +4153,9 @@ button {
     width: 100% !important;
   }
 
+  /* Hide Active/Inactive toggle switch on mobile view only (kept on desktop) */
   .toggle-switch-wrapper {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    width: 100% !important;
-  }
-
-  .toggle-switch-wrapper > span {
-    font-size: 0.72rem !important;
-  }
-
-  .toggle-switch-btn {
-    padding: 0.15rem 0.45rem !important;
-    font-size: 0.68rem !important;
-    gap: 0.25rem !important;
+    display: none !important;
   }
 
   .admin-item-actions {

@@ -274,7 +274,7 @@ export const servicesData = [
     englishName: "Ferfar Extract",
     category: "शेतकरी व जमीन संबंधित सेवा",
     isActive: true,
-    icon: "RefreshCw",
+    icon: "ferfar",
     shortDescription: "जमिनीच्या खरेदी-विक्री व हक्क बदलाची फेरफार नोंद प्रत.",
     purpose: "जमिनीच्या खरेदी-विक्री, वारस नोंद किंवा बोजा नोंदीनंतर झालेला बदल कायदेशीररित्या पाहण्यासाठी फेरफार उतारा आवश्यक असतो.",
     documents: [
@@ -289,7 +289,7 @@ export const servicesData = [
     englishName: "Crop Insurance",
     category: "शेतकरी व जमीन संबंधित सेवा",
     isActive: true,
-    icon: "Sprout",
+    icon: "pik-vima",
     shortDescription: "प्रधान मंत्री पीक विमा योजनेअंतर्गत शेतीचा ऑनलाईन विमा भरून देणे.",
     purpose: "नैसर्गिक आपत्ती, दुष्काळ किंवा अतिवृष्टीमुळे पिकांचे होणारे नुकसान भरून मिळवण्यासाठी पीक विमा ऑनलाईन पोर्टलवर अर्ज करणे.",
     documents: [
@@ -339,7 +339,7 @@ export const servicesData = [
     englishName: "Reduction/Removal of Charge on 7/12",
     category: "शेतकरी व जमीन संबंधित सेवा",
     isActive: true,
-    icon: "FileMinus",
+    icon: "712-boja-kami",
     shortDescription: "बँक कर्ज फेडल्यानंतर ७/१२ उताऱ्यावरील बँकेचा बोजा कमी करणे.",
     purpose: "बँक कर्ज पूर्णपणे फेडल्यानंतर बँकेचे ना-हरकत प्रमाणपत्र (NOC) देऊन ७/१२ उताऱ्यावरून कर्जाची नोंद काढणे.",
     documents: [
@@ -360,7 +360,7 @@ export const servicesData = [
     englishName: "Xerox",
     category: "प्रिंटिंग, झेरॉक्स व डिजिटल सेवा",
     isActive: true,
-    icon: "Copy",
+    icon: "xerox",
     shortDescription: "काळ्या-पांढऱ्या (Black & White) स्पष्ट व जलद झेरॉक्स कॉपी.",
     purpose: "कागदपत्रांच्या, पुस्तकांच्या किंवा अर्जांच्या उच्च गुणवत्तेच्या ब्लॅक ॲन्ड व्हाईट प्रति तात्काळ तयार करून दिल्या जातात.",
     documents: [
@@ -388,7 +388,7 @@ export const servicesData = [
     englishName: "Document Scan",
     category: "प्रिंटिंग, झेरॉक्स व डिजिटल सेवा",
     isActive: true,
-    icon: "Scan",
+    icon: "document-scan",
     shortDescription: "कागदपत्रे HD PDF / Image फॉरमॅटमध्ये स्कॅन करून देणे.",
     purpose: "ऑनलाइन अर्ज भरण्यासाठी, ई-मेल पाठवण्यासाठी किंवा मोबाईलमध्ये सुरक्षित ठेवण्यासाठी उच्च दर्जाचे डिजिटल स्कॅनिंग.",
     documents: [
@@ -402,7 +402,7 @@ export const servicesData = [
     englishName: "Lamination",
     category: "प्रिंटिंग, झेरॉक्स व डिजिटल सेवा",
     isActive: true,
-    icon: "Shield",
+    icon: "lamination",
     shortDescription: "कागदपत्रे व दाखले पाण्याच्या व धुळीच्या नुकसानापासून सुरक्षित ठेवणे.",
     purpose: "गुणपत्रके, पॅन कार्ड, आधार कार्ड व इतर महत्त्वाची कागदपत्रे दीर्घकाळ टिकवण्यासाठी मजबूत लॅमिनेशन.",
     documents: [
@@ -437,7 +437,7 @@ export const servicesData = [
     englishName: "Society E-Agreement Registration",
     category: "इतर ऑनलाइन सेवा",
     isActive: true,
-    icon: "FileCheck2",
+    icon: "society-ekarar",
     shortDescription: "भाडेकरार व गृहनिर्माण संस्था ई-करार ऑनलाईन नोंदणी.",
     purpose: "घर, दुकान किंवा जागा भाड्याने देताना अथवा घेताना शासकीय नियमांनुसार डिजिटल ई-पद्धतीने कायदेशीर भाडेकरार नोंदवणे.",
     documents: [

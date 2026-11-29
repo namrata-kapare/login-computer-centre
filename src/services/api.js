@@ -3,6 +3,7 @@ import { db } from '../firebase';
 import { doc, getDoc, collection, getDocs } from 'firebase/firestore';
 import { businessConfig } from '../config/business';
 import { servicesData } from '../data/services';
+import { isDirectImageUrl } from '../utils/serviceIcons';
 
 const API_BASE = '/api';
 
@@ -68,6 +69,7 @@ export function mergeServicesWithOriginals(customServices = []) {
   });
 
   // 1. Merge updates into original services while preserving exact original data and order
+  // Strip stale icon/customIcon overrides from Firestore or localStorage so built-in services always use their approved icon
   const mergedBase = servicesData
     .map(base => {
       const idKey = String(base.id);
@@ -75,14 +77,27 @@ export function mergeServicesWithOriginals(customServices = []) {
         const custom = customMap.get(idKey);
         customMap.delete(idKey);
         if (custom.isDeleted) return null;
-        return { ...base, ...custom };
+        const { customIcon: _staleCustomIcon, icon: _staleIcon, ...safeCustom } = custom;
+        return { ...base, ...safeCustom, icon: base.icon };
       }
       return base;
     })
     .filter(Boolean);
 
   // 2. Remaining items in customMap are newly created services (e.g. from Firestore/Admin Dashboard)
-  const newServices = Array.from(customMap.values()).filter(s => !s.isDeleted);
+  const newServices = Array.from(customMap.values())
+    .filter(s => !s.isDeleted)
+    .map(s => {
+      const safeCustomIcon = isDirectImageUrl(s.customIcon) ? s.customIcon : null;
+      const safeIcon = (typeof s.icon === 'string' && !s.icon.startsWith('/'))
+        ? s.icon
+        : (safeCustomIcon || 'FileText');
+      return {
+        ...s,
+        icon: safeIcon,
+        ...(safeCustomIcon ? { customIcon: safeCustomIcon } : { customIcon: null })
+      };
+    });
 
   // Keep both: new Firestore services and all original cards in their exact order without duplicates
   return [...newServices, ...mergedBase];
