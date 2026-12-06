@@ -23,11 +23,6 @@ export default function ServiceDetails({ service, onClose, onContactClick }) {
   const LucideIcon = !customIconSrc && service.icon && Icons[service.icon] ? Icons[service.icon] : null;
   const hasIcon = Boolean(customIconSrc || LucideIcon);
 
-  const handleContactAction = () => {
-    // Open direct mobile dialer using tel:9767696067
-    window.location.href = `tel:${businessConfig.phoneRaw}`;
-  };
-
   return (
     <div className="modal-overlay" onClick={onClose} role="dialog" aria-modal="true">
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
@@ -153,7 +148,6 @@ export default function ServiceDetails({ service, onClose, onContactClick }) {
           
           <a
             href={`tel:${businessConfig.phoneRaw}`}
-            onClick={handleContactAction}
             className="btn-modal-contact"
           >
             <PhoneCall size={18} />

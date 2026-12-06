@@ -23,12 +23,16 @@ export default function Contact() {
     async function loadContact() {
       const data = await getBusinessInfo();
       if (data) {
+        const digits = (data.phone || '').replace(/[^0-9]/g, '');
+        const normalizedTel = digits.length === 10
+          ? `+91${digits}`
+          : (digits.length === 12 && digits.startsWith('91') ? `+${digits}` : null);
         setContactInfo(prev => ({
           ...prev,
           shortName: data.businessNameMarathi || prev.shortName,
           address: data.address || prev.address,
           phone: data.phone || prev.phone,
-          phoneRaw: data.phone ? data.phone.replace(/[^0-9+]/g, '') : prev.phoneRaw,
+          phoneRaw: normalizedTel || prev.phoneRaw,
           email: data.email || prev.email
         }));
       }

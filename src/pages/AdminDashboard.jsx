@@ -41,7 +41,7 @@ import {
 export default function AdminDashboard() {
   const navigate = useNavigate();
 
-  // Active Tab state: 'status_timing' | 'notice' | 'services' | 'contact'
+  // Active Tab state: 'status_timing' | 'services' | 'contact'
   const [activeTab, setActiveTab] = useState('status_timing');
 
   // Business info state
@@ -53,8 +53,7 @@ export default function AdminDashboard() {
     openingTime: businessConfig.timing?.openingTime || 'सकाळी ९:००',
     closingTime: businessConfig.timing?.closingTime || 'रात्री ८:००',
     todayTimingText: businessConfig.timing?.todayTimingText || 'सकाळी ९:०० ते रात्री ८:००',
-    isOpen: true,
-    specialNotice: businessConfig.timing?.specialNotice || ''
+    isOpen: true
   });
 
   // Services list state - always loaded with full existing services

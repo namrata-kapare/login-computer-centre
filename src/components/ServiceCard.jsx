@@ -59,7 +59,7 @@ export default function ServiceCard({ service, onSelectService, index = 0 }) {
                   objectFit: 'contain', 
                   padding: '1px', 
                   display: 'block',
-                  transform: (service.id === 8 || service.icon === 'passport-photo') ? 'scale(1.18)' : 'none',
+                  transform: service.id === 8 ? 'scale(1.18)' : 'none',
                   transformOrigin: 'center center'
                 }} 
               />

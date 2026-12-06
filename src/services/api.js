@@ -37,7 +37,8 @@ function getLocalBusinessFallback() {
     if (saved) {
       const parsed = JSON.parse(saved);
       if (parsed && typeof parsed === 'object') {
-        return parsed;
+        const { specialNotice: _removedNotice, ...cleanParsed } = parsed;
+        return cleanParsed;
       }
     }
   } catch (e) {}
@@ -50,8 +51,7 @@ function getLocalBusinessFallback() {
     openingTime: businessConfig.timing?.openingTime || 'सकाळी ९:००',
     closingTime: businessConfig.timing?.closingTime || 'रात्री ८:००',
     todayTimingText: businessConfig.timing?.todayTimingText || 'सकाळी ९:०० ते रात्री ८:००',
-    isOpen: true,
-    specialNotice: businessConfig.timing?.specialNotice || ''
+    isOpen: true
   };
 }
 
@@ -111,6 +111,7 @@ function getLocalServicesFallback(showAll = false) {
       const parsed = JSON.parse(saved);
       if (Array.isArray(parsed) && parsed.length > 0) {
         const merged = mergeServicesWithOriginals(parsed);
+        localStorage.setItem('preview_services', JSON.stringify(merged));
         return showAll ? merged : merged.filter(s => s.isActive !== false);
       }
     }
@@ -131,7 +132,8 @@ export async function getBusinessInfo() {
     if (docSnap.exists()) {
       const data = docSnap.data();
       if (data && typeof data === 'object') {
-        return data;
+        const { specialNotice: _removedNotice, ...cleanData } = data;
+        return cleanData;
       }
     }
   } catch (firestoreErr) {
@@ -142,7 +144,10 @@ export async function getBusinessInfo() {
   try {
     const res = await fetch(`${API_BASE}/business`);
     const data = await parseJsonResponse(res);
-    if (res.ok && data) return data;
+    if (res.ok && data) {
+      const { specialNotice: _removedNotice, ...cleanData } = data;
+      return cleanData;
+    }
   } catch (apiErr) {
     // Backend server may not be running in frontend-only mode
   }
@@ -167,6 +172,11 @@ export async function getServices(showAll = false) {
 
       // Merge Firestore documents with all original services
       const mergedList = mergeServicesWithOriginals(list);
+      try {
+        if (localStorage.getItem('preview_services')) {
+          localStorage.setItem('preview_services', JSON.stringify(mergedList));
+        }
+      } catch (e) {}
       const filtered = showAll ? mergedList : mergedList.filter(s => s.isActive !== false);
       if (filtered.length > 0) {
         return filtered;
@@ -288,17 +298,6 @@ export async function updateStatus(isOpen) {
   });
   const data = await parseJsonResponse(res);
   if (!res.ok || !data) throw new Error(data?.message || data?.error || 'स्थिती अपडेट करण्यात अपयश.');
-  return data;
-}
-
-export async function updateNotice(specialNotice) {
-  const res = await fetch(`${API_BASE}/admin/notice`, {
-    method: 'PUT',
-    headers: getAuthHeaders(),
-    body: JSON.stringify({ specialNotice })
-  });
-  const data = await parseJsonResponse(res);
-  if (!res.ok || !data) throw new Error(data?.message || data?.error || 'सूचना अपडेट करण्यात अपयश.');
   return data;
 }
 

@@ -1,11 +1,11 @@
-import iconDomicilePramanpatra from '../assets/service-icons/domicile-pramanpatra.png';
-import iconUdyogNondani from '../assets/service-icons/udyog-nondani.png';
+import iconDomicileCertificate from '../assets/service-icons/domicile-certificate.png';
+import iconUdyogRegistration from '../assets/service-icons/udyog-registration.png';
 import iconShopAct from '../assets/service-icons/shop-act-parvana.png';
 import iconFssai from '../assets/service-icons/fssai.png';
 import iconMaharashtraShasanRajpatra from '../assets/service-icons/maharashtra-shasan-rajpatra copy.png';
 import iconLagnaBiodata from '../assets/service-icons/lagna-biodata copy 2.png';
 import iconAadhaarPanLink from '../assets/service-icons/aadhaar-pan-link.png';
-import iconPassportPhoto from '../assets/service-icons/passport-photo.png';
+import iconPassportSizePhoto from '../assets/service-icons/passport-size-photo.png';
 import iconPancard from '../assets/service-icons/pancard.png';
 import iconDigital712 from '../assets/service-icons/digital-712 copy 2.png';
 import icon8aUtara from '../assets/service-icons/8a-utara copy.png';
@@ -31,14 +31,14 @@ import iconHsc17 from '../assets/service-icons/hsc-17-no.png';
 
 export const serviceIconsMap = {
   // Approved Service ID Mappings (30 Services)
-  1: iconDomicilePramanpatra,
-  2: iconUdyogNondani,
+  1: iconDomicileCertificate,
+  2: iconUdyogRegistration,
   3: iconShopAct,
   4: iconFssai,
   5: iconMaharashtraShasanRajpatra,
   6: iconLagnaBiodata,
   7: iconAadhaarPanLink,
-  8: iconPassportPhoto,
+  8: iconPassportSizePhoto,
   9: iconPancard,
   10: iconDigital712,
   11: icon8aUtara,
@@ -63,14 +63,14 @@ export const serviceIconsMap = {
   101: iconHsc17,
 
   // Canonical Key Mappings (matching src/data/services.js)
-  'domicile-pramanpatra': iconDomicilePramanpatra,
-  'udyog-nondani': iconUdyogNondani,
+  'domicile-certificate': iconDomicileCertificate,
+  'udyog-registration': iconUdyogRegistration,
   'shop-act-parvana': iconShopAct,
   'fssai': iconFssai,
   'maharashtra-shasan-rajpatra': iconMaharashtraShasanRajpatra,
   'lagna-biodata': iconLagnaBiodata,
   'aadhaar-pan-link': iconAadhaarPanLink,
-  'passport-photo': iconPassportPhoto,
+  'passport-size-photo': iconPassportSizePhoto,
   'pancard': iconPancard,
   'digital-712': iconDigital712,
   '8a-utara': icon8aUtara,

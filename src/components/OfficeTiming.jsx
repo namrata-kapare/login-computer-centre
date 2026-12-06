@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Clock, Calendar, AlertCircle, CheckCircle, XCircle } from 'lucide-react';
+import { Clock, Calendar, CheckCircle, XCircle } from 'lucide-react';
 import { getBusinessInfo } from '../services/api';
 import { businessConfig } from '../config/business';
 
@@ -11,8 +11,7 @@ export default function OfficeTiming() {
     weekdaysTitle: businessConfig.timing?.weekdaysTitle || 'सोमवार ते शनिवार',
     sundayTitle: businessConfig.timing?.sundayTitle || 'रविवार',
     sundayTime: businessConfig.timing?.sundayTime || 'आवश्यकतेनुसार',
-    isOpen: true,
-    specialNotice: ''
+    isOpen: true
   });
 
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -33,8 +32,7 @@ export default function OfficeTiming() {
           openingTime: data.openingTime || prev.openingTime,
           closingTime: data.closingTime || prev.closingTime,
           todayTimingText: data.todayTimingText || `${data.openingTime || prev.openingTime} ते ${data.closingTime || prev.closingTime}`,
-          isOpen: data.isOpen !== undefined ? data.isOpen : true,
-          specialNotice: data.specialNotice || ''
+          isOpen: data.isOpen !== undefined ? data.isOpen : true
         }));
       }
     }
@@ -117,14 +115,6 @@ export default function OfficeTiming() {
               {info.todayTimingText || `${info.openingTime} ते ${info.closingTime}`}
             </div>
           </div>
-
-          {/* 4. Special Notice (if set by Admin) */}
-          {info.specialNotice && (
-            <div className="timing-note">
-              <AlertCircle size={18} style={{ display: 'inline', marginRight: '6px', verticalAlign: 'middle', color: '#d97706' }} />
-              <span><strong>विशेष सूचना:</strong> {info.specialNotice}</span>
-            </div>
-          )}
         </div>
       </div>
     </section>

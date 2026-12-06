@@ -46,7 +46,7 @@ export const servicesData = [
     englishName: "Domicile Certificate",
     category: "प्रमाणपत्र व शासकीय सेवा",
     isActive: true,
-    icon: "domicile-pramanpatra",
+    icon: "domicile-certificate",
     shortDescription: "महाराष्ट्रातील रहिवासाचा शासकीय दाखला दाखवण्यासाठी उपयुक्त.",
     purpose: "महाराष्ट्रातील रहिवासाचा अधिकृत पुरावा म्हणून अधिवास प्रमाणपत्राचा उपयोग विविध शैक्षणिक प्रवेश, शासकीय नोकऱ्या आणि इतर शासकीय कामांसाठी केला जातो.",
     documents: [
@@ -67,7 +67,7 @@ export const servicesData = [
     englishName: "Udyam Registration",
     category: "प्रमाणपत्र व शासकीय सेवा",
     isActive: true,
-    icon: "udyog-nondani",
+    icon: "udyog-registration",
     shortDescription: "सूक्ष्म, लघु व मध्यम उद्योगांसाठी (MSME) शासकीय नोंदणी.",
     purpose: "नवीन किंवा सुरु असलेल्या व्यवसायाला MSME अंतर्गत शासकीय ओळख मिळवण्यासाठी, बँकेचे करंट अकाऊंट उघडण्यासाठी व विविध सरकारी योजनांचा लाभ घेण्यासाठी.",
     documents: [
@@ -209,7 +209,7 @@ export const servicesData = [
     englishName: "Passport Size Photo",
     category: "पॅन / आधार व ओळखपत्र सेवा",
     isActive: true,
-    icon: "passport-photo",
+    icon: "passport-size-photo",
     shortDescription: "शासकीय कामांसाठी त्वरित पासपोर्ट फोटो काढणे व प्रिंट करणे.",
     purpose: "शाळा, कॉलेज, नोकरी, पॅन कार्ड, पासपोर्ट व विविध शासकीय अर्जांसाठी आवश्यक असणारे चांगल्या गुणवत्तेचे पासपोर्ट साईज फोटो तात्काळ मिळवा.",
     documents: [

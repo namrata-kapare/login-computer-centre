@@ -8,13 +8,13 @@ export const businessConfig = {
   shortName: "लॉगिन कॉम्प्युटर सेंटर",
   subTitle: "ई-सुविधा केंद्र",
   location: "जेजुरी, महाराष्ट्र",
-  
+
   // Contact details
   address: "मोरगाव रोड, कडेपठार पतसंस्थेच्या बाजूला, जेजुरी",
   phone: "9767696067",
-  phoneRaw: "9767696067",
+  phoneRaw: "+919767696067",
   email: "loginjejuri@gmail.com",
-  
+
   // Google Maps Direct Link & Embed Iframe URL provided by business owner
   directMapLink: "https://maps.app.goo.gl/tNkKu6t2nnqBArcB6",
   mapEmbedSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d46461.205742667335!2d74.19049654137802!3d18.269893597140612!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2fd5077b59c61%3A0xdb3d0c5f1250fac5!2sLogin%20Education%20Institute!5e0!3m2!1sen!2sin!4v1789118855380!5m2!1sen!2sin",
@@ -26,9 +26,7 @@ export const businessConfig = {
     todayTimingText: "सकाळी ९:०० ते रात्री ८:००",
     weekdaysTitle: "सोमवार ते शनिवार",
     sundayTitle: "रविवार",
-    sundayTime: "आवश्यकतेनुसार",
-    // Daily / Special Notice support (Leave empty if no special notice)
-    specialNotice: ""
+    sundayTime: "आवश्यकतेनुसार"
   },
 
   // Hero Tagline & Subtitle
