@@ -5,10 +5,35 @@ import { getServiceCustomIcon } from '../utils/serviceIcons';
 
 export default function ServiceCard({ service, onSelectService, index = 0 }) {
   const [isRevealed, setIsRevealed] = useState(false);
+  const [isTouchActive, setIsTouchActive] = useState(false);
   const cardRef = useRef(null);
+  const touchTimerRef = useRef(null);
   const customIconSrc = getServiceCustomIcon(service);
   const LucideIcon = !customIconSrc && service.icon && Icons[service.icon] ? Icons[service.icon] : null;
   const hasIcon = Boolean(customIconSrc || LucideIcon);
+
+  useEffect(() => {
+    return () => {
+      if (touchTimerRef.current) clearTimeout(touchTimerRef.current);
+    };
+  }, []);
+
+  const handleTouchStart = () => {
+    if (touchTimerRef.current) clearTimeout(touchTimerRef.current);
+    setIsTouchActive(true);
+  };
+
+  const handleTouchEnd = () => {
+    if (touchTimerRef.current) clearTimeout(touchTimerRef.current);
+    touchTimerRef.current = setTimeout(() => {
+      setIsTouchActive(false);
+    }, 140);
+  };
+
+  const handleTouchCancelOrMove = () => {
+    if (touchTimerRef.current) clearTimeout(touchTimerRef.current);
+    setIsTouchActive(false);
+  };
 
   useEffect(() => {
     setIsRevealed(false);
@@ -39,9 +64,13 @@ export default function ServiceCard({ service, onSelectService, index = 0 }) {
   return (
     <div 
       ref={cardRef}
-      className={`service-card ${isRevealed ? 'revealed' : 'reveal-init'}`}
-      style={{ transitionDelay: isRevealed ? staggerDelay : '0ms' }}
+      className={`service-card ${isRevealed ? 'revealed' : 'reveal-init'} ${isTouchActive ? 'touch-active' : ''}`}
+      style={{ transitionDelay: isRevealed && !isTouchActive ? staggerDelay : '0ms' }}
       onClick={() => onSelectService(service)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      onTouchCancel={handleTouchCancelOrMove}
+      onTouchMove={handleTouchCancelOrMove}
       role="button"
       tabIndex={0}
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onSelectService(service); }}
