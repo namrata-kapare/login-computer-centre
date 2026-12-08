@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { db, auth } from '../firebase';
 import { signOut, onAuthStateChanged } from 'firebase/auth';
 import { doc, setDoc, deleteDoc } from 'firebase/firestore';
@@ -12,6 +12,7 @@ import { getServiceCustomIcon, isDirectImageUrl } from '../utils/serviceIcons';
 import ServiceDetails from '../components/ServiceDetails';
 
 import { 
+  ArrowLeft,
   LogOut, 
   Clock, 
   AlertCircle, 
@@ -105,7 +106,6 @@ export default function AdminDashboard() {
     shortDescription: '',
     purpose: '',
     documentsText: '',
-    keywordsText: '',
     isActive: true,
     icon: 'FileText',
     customIcon: null,
@@ -350,7 +350,6 @@ export default function AdminDashboard() {
       shortDescription: '',
       purpose: '',
       documentsText: '',
-      keywordsText: '',
       isActive: true,
       icon: 'FileText',
       customIcon: null,
@@ -373,7 +372,6 @@ export default function AdminDashboard() {
       shortDescription: service.shortDescription || '',
       purpose: service.purpose || '',
       documentsText: Array.isArray(service.documents) ? service.documents.join('\n') : '',
-      keywordsText: Array.isArray(service.keywords) ? service.keywords.join(', ') : '',
       isActive: service.isActive !== false,
       icon: (typeof service.icon === 'string' && !service.icon.startsWith('/')) ? (service.icon || 'FileText') : 'FileText',
       customIcon: uploadedCustomIcon,
@@ -404,11 +402,6 @@ const DEFAULT_SERVICE_NOTICE = "कागदपत्रांची आवश�
       .map(d => d.trim())
       .filter(Boolean);
 
-    const keywordsArray = serviceFormData.keywordsText
-      .split(',')
-      .map(k => k.trim())
-      .filter(Boolean);
-
     // If no custom notice is entered, automatically assign the standard default notice
     const savedNote = (serviceFormData.note && serviceFormData.note.trim()) 
       ? serviceFormData.note.trim() 
@@ -423,7 +416,7 @@ const DEFAULT_SERVICE_NOTICE = "कागदपत्रांची आवश�
       shortDescription: serviceFormData.shortDescription || serviceFormData.purpose || '',
       purpose: serviceFormData.purpose || '',
       documents: docsArray,
-      keywords: keywordsArray,
+      keywords: [],
       isActive: serviceFormData.isActive,
       icon: serviceFormData.icon || 'FileText',
       customIcon: serviceFormData.customIcon || null,
@@ -473,11 +466,6 @@ const DEFAULT_SERVICE_NOTICE = "कागदपत्रांची आवश�
       .map(d => d.trim())
       .filter(Boolean);
 
-    const keywordsArray = serviceFormData.keywordsText
-      .split(',')
-      .map(k => k.trim())
-      .filter(Boolean);
-
     // Preserve existing custom notice if no new note was provided
     const existingNotice = editingService.note || editingService.customNote || editingService.docNote || editingService.availabilityMessage || DEFAULT_SERVICE_NOTICE;
     const savedNote = (serviceFormData.note && serviceFormData.note.trim()) 
@@ -497,7 +485,7 @@ const DEFAULT_SERVICE_NOTICE = "कागदपत्रांची आवश�
       shortDescription: serviceFormData.shortDescription || serviceFormData.purpose || '',
       purpose: serviceFormData.purpose || '',
       documents: docsArray,
-      keywords: keywordsArray,
+      keywords: Array.isArray(editingService.keywords) ? editingService.keywords : [],
       isActive: serviceFormData.isActive,
       icon: safeIcon,
       customIcon: safeCustomIcon,
@@ -598,6 +586,10 @@ const DEFAULT_SERVICE_NOTICE = "कागदपत्रांची आवश�
           </div>
 
           <div className="admin-user-action">
+            <Link to="/" className="btn-back-website">
+              <ArrowLeft size={16} />
+              <span>Back to Website</span>
+            </Link>
             <button onClick={handleLogout} className="btn-logout">
               <LogOut size={18} />
               <span>Logout</span>
@@ -1368,16 +1360,6 @@ const DEFAULT_SERVICE_NOTICE = "कागदपत्रांची आवश�
                   placeholder="उदा. ही सेवा अर्जदाराच्या आवश्यक कागदपत्रांनुसार उपलब्ध आहे."
                   value={serviceFormData.note}
                   onChange={(e) => setServiceFormData({ ...serviceFormData, note: e.target.value })}
-                />
-              </div>
-
-              <div className="form-group">
-                <label className="form-label">Keywords (कॉमा देवून लिहा)</label>
-                <input
-                  type="text"
-                  className="form-input"
-                  value={serviceFormData.keywordsText}
-                  onChange={(e) => setServiceFormData({ ...serviceFormData, keywordsText: e.target.value })}
                 />
               </div>
 

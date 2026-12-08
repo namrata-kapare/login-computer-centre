@@ -1,9 +1,17 @@
 import React from 'react';
 import { ArrowDownCircle } from 'lucide-react';
+import heroComputerImg from '../assets/hero-computer.png';
 
 export default function Hero({ onExploreClick }) {
   return (
     <section id="home" className="hero-section">
+      {/* Mobile-only seamless studio background extension from hero-computer.png */}
+      <img
+        src={heroComputerImg}
+        alt=""
+        aria-hidden="true"
+        className="hero-mobile-bg-img"
+      />
       <div className="container hero-container">
         <div className="hero-left-content">
           {/* Main Large Heading in White */}
@@ -13,7 +21,7 @@ export default function Hero({ onExploreClick }) {
 
           {/* Description in Clean Lines */}
           <p className="hero-description hero-anim-desc">
-            जेजुरी परिसरातील विविध ऑनलाइन आणि डिजिटल सेवांसाठी<br />
+            जेजुरी परिसरातील विविध ऑनलाइन आणि डिजिटल सेवांसाठी{' '}<br />
             सोपे व विश्वासार्ह मार्गदर्शन.
           </p>
 
@@ -29,6 +37,14 @@ export default function Hero({ onExploreClick }) {
             </button>
           </div>
         </div>
+      </div>
+      {/* Mobile-only sharp computer image placed below hero text and CTA */}
+      <div className="hero-mobile-image-wrap">
+        <img
+          src={heroComputerImg}
+          alt="लॉगिन कॉम्प्युटर सेंटर - डिजिटल सेवा संगणक"
+          className="hero-mobile-image"
+        />
       </div>
     </section>
   );

@@ -175,6 +175,15 @@ export default function Navbar({ onNavigate, activeSection }) {
                 <span className="link-text">Contact</span>
               </a>
             </li>
+            <li>
+              <Link
+                to="/admin/login"
+                className="mobile-fullscreen-admin-btn"
+                onClick={() => setMenuOpen(false)}
+              >
+                Admin Login
+              </Link>
+            </li>
           </ul>
         </nav>
       </div>
